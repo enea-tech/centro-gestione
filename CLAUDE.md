@@ -83,7 +83,7 @@ npm run icone      # rigenera le icone PWA da public/logo.svg
 
 - PC Windows con Node 24, npm 11 e Git già installati.
 - Il progetto sta in `C:\Users\eneap\progetti\centro-gestione`, fuori da OneDrive (che non regge le migliaia di file di `node_modules`). La vecchia cartella su OneDrive (`Desktop\centro gestione`) è solo una copia dei documenti della Fase 0.
-- Nome utente GitHub: _da chiedere nella Fase 1_. Repository pubblico: `centro-gestione`.
+- GitHub: utente `enea-tech`, repository pubblico `enea-tech/centro-gestione`. App online: https://enea-tech.github.io/centro-gestione/
 - **Supabase:** progetto `centro-gestione`, ref `hbdrvmzsfuuajxzhtbcn`, regione `eu-central-1`, organizzazione "enea-tech's Org" (piano gratuito, 0 €). Nella stessa organizzazione c'è un altro progetto di Enea (`grow-420`): non toccarlo.
 - **Migrazioni sul progetto vero:** si applicano con il connettore Supabase (`apply_migration`). Poi si rinomina il file locale con la `version` restituita da `list_migrations`, così la cronologia coincide con `supabase/migrations/`.
 - `.env.local` (escluso da git) contiene solo URL e chiave publishable.
