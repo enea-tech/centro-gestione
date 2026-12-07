@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import type { Database } from './database.types';
 
 const url = import.meta.env.VITE_SUPABASE_URL;
 const chiave = import.meta.env.VITE_SUPABASE_KEY;
@@ -7,7 +8,7 @@ const chiave = import.meta.env.VITE_SUPABASE_KEY;
 export const configurazioneOk = Boolean(url && chiave);
 
 // Qui va SOLO la chiave pubblica (publishable/anon): la sicurezza dei dati la fa la RLS nel database.
-export const supabase = createClient(url ?? 'http://localhost', chiave ?? 'mancante', {
+export const supabase = createClient<Database>(url ?? 'http://localhost', chiave ?? 'mancante', {
   auth: {
     persistSession: true,
     autoRefreshToken: true,

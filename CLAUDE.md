@@ -5,7 +5,7 @@ Il prompt originale completo è in `Prompt.md`.
 
 ## Stato attuale
 
-- **Fase corrente:** 1 – Fondamenta (in corso). Fase 0 approvata il 7 dic 2026.
+- **Fase corrente:** 2 – Soldi base (in corso). Fase 1 chiusa l'8 dic 2026 (app online su GitHub Pages).
 - Dettaglio di cosa è fatto e cosa manca: `docs/ROADMAP.md`.
 
 ## Chi è l'utente
