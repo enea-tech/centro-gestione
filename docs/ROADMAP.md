@@ -16,12 +16,12 @@ Legenda: [x] fatto · [ ] da fare. Alla fine di ogni fase ci si ferma e si aspet
 - [x] ESLint (con la regola sui confini dei moduli, verificata), Prettier, Vitest, Playwright
 - [x] Migrazione iniziale: tabella `impostazioni` + RLS + test RLS (pgTAP, gira in CI)
 - [ ] Progetto Supabase (EU) creato e migrazione applicata
-- [x] Login email + password, sessione lunga, recupero password con codice OTP
+- [x] Login email + password, sessione lunga (recupero password dal pannello Supabase, vedi README)
 - [x] Registro dei moduli, barra in basso, Home vuota a riquadri, pagine Altro e Impostazioni (tema, cambio password, esci)
 - [x] PWA: manifest, icone, apple-touch-icon, standalone, avviso "Nuova versione disponibile"
 - [x] GitHub Actions: CI (lint, tipi, test, e2e, RLS, build, audit) e deploy su GitHub Pages
 - [ ] Creazione dell'account di Enea, poi **iscrizioni disattivate**
-- [ ] Template email del codice OTP in Supabase (deve mostrare il codice, non il link)
+- [ ] Variabili `VITE_SUPABASE_URL` / `VITE_SUPABASE_KEY` su GitHub e prima pubblicazione riuscita
 - **Traguardo:** apro il link sull'iPhone, aggiungo l'app alla Home, faccio login e vedo la Home vuota.
 
 ## Fase 2 – Soldi: base
@@ -77,3 +77,4 @@ Legenda: [x] fatto · [ ] da fare. Alla fine di ogni fase ci si ferma e si aspet
 
 ## Idee (emerse durante il lavoro)
 - Festivi nazionali nel calcolo del giorno di paga (oggi si considerano solo sabato e domenica)
+- Server email gratuito (es. Brevo) collegato a Supabase: recupero password con codice dall'iPhone. Utile insieme alle notifiche

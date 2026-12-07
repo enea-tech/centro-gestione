@@ -4,7 +4,7 @@ import { messaggioErrore } from './messaggi';
 describe('messaggioErrore', () => {
   it('traduce i codici noti di Supabase', () => {
     expect(messaggioErrore({ code: 'invalid_credentials' })).toBe('Email o password sbagliate.');
-    expect(messaggioErrore({ code: 'otp_expired' })).toMatch(/scaduto/);
+    expect(messaggioErrore({ code: 'same_password' })).toMatch(/diversa/);
   });
 
   it('riconosce gli errori di rete', () => {

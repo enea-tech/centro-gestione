@@ -35,6 +35,21 @@ Ogni push sul ramo `main` esegue i controlli e, se passano, pubblica su GitHub P
 
 Ogni modifica allo schema è una migrazione in `supabase/migrations/`. Mai modifiche solo dal pannello.
 
+## Password dimenticata
+
+L'app non manda email (sul piano gratuito di Supabase le email non si possono personalizzare).
+Per reimpostare la password, dal computer:
+
+1. Vai su supabase.com/dashboard, apri il progetto **centro-gestione** e poi **SQL Editor**.
+2. Incolla questo comando, metti la tua email e una password **temporanea** (almeno 8 caratteri) e premi **Run**:
+   ```sql
+   update auth.users
+   set encrypted_password = extensions.crypt('PASSWORD-TEMPORANEA', extensions.gen_salt('bf'))
+   where email = 'LA-TUA-EMAIL';
+   ```
+   Deve rispondere `1 row affected`. Non salvare la query (niente "Save snippet").
+3. Entra nell'app con la password temporanea, poi cambiala subito in **Altro → Impostazioni → Cambia password**.
+
 ## Ripristinare un backup
 
 Arriva con la Fase 6.

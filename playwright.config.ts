@@ -13,7 +13,8 @@ export default defineConfig({
   },
   projects: [{ name: 'iPhone', use: { ...devices['iPhone 15'] } }],
   webServer: {
-    command: `npx vite --port ${PORTA} --strictPort`,
+    // --bypass-lock: i test partono anche se `npm run dev` è già acceso (usano un server separato).
+    command: `npx vite --port ${PORTA} --strictPort --bypass-lock`,
     url: `http://localhost:${PORTA}/centro-gestione/`,
     reuseExistingServer: !process.env.CI,
     // I test non toccano MAI il Supabase vero: indirizzo e chiave finti, le risposte sono simulate.

@@ -3,8 +3,6 @@ const PER_CODICE: Record<string, string> = {
   invalid_credentials: 'Email o password sbagliate.',
   email_not_confirmed: "L'email non è ancora confermata.",
   user_not_found: 'Nessun account con questa email.',
-  otp_expired: 'Il codice è sbagliato o scaduto. Chiedine uno nuovo.',
-  over_email_send_rate_limit: "Troppe email inviate. Riprova tra un'ora.",
   over_request_rate_limit: 'Troppi tentativi. Aspetta qualche minuto e riprova.',
   weak_password: 'Password troppo debole: usa almeno 8 caratteri.',
   same_password: 'La nuova password deve essere diversa da quella attuale.',

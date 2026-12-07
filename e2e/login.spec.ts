@@ -38,9 +38,7 @@ test('password sbagliata: messaggio chiaro in italiano', async ({ page }) => {
   await expect(page.getByRole('alert')).toHaveText('Email o password sbagliate.');
 });
 
-test('"Password dimenticata" porta al recupero con codice', async ({ page }) => {
+test('spiega come recuperare la password, senza email', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('button', { name: 'Password dimenticata?' }).click();
-  await expect(page.getByRole('heading', { name: 'Recupera la password' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Mandami il codice' })).toBeVisible();
+  await expect(page.getByText(/Password dimenticata\? Si reimposta dal computer/)).toBeVisible();
 });

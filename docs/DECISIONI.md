@@ -31,3 +31,4 @@ Una riga per scelta: cosa e perché. Le più recenti in fondo.
 | 2026-12-07 | Test RLS (pgTAP) solo in GitHub Actions | Servono Docker e il database locale, che sul PC non ci sono |
 | 2026-12-07 | Aggiornamento PWA "a richiesta" con controllo ogni ora | Una nuova versione non deve interrompere un inserimento a metà |
 | 2026-12-07 | Recharts e date-fns si installano nelle fasi in cui servono | Nessuna dipendenza inutile nella Fase 1 |
+| 2026-12-07 | Niente recupero password via email (tolto l'OTP); si reimposta dal pannello Supabase | Sul piano gratuito i modelli email non si modificano senza SMTP proprio; utente unico, recupero raro. Scelta di Enea |

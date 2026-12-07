@@ -11,7 +11,7 @@ Cosa fa l'app, modello dei dati e schermate. Le regole di lavoro sono in `CLAUDE
 
 ### 1.1 Nucleo
 
-- **Login** con email e password, sessione lunga. Il codice OTP via email serve solo per il recupero della password. Niente link magico. Dopo la creazione dell'account le iscrizioni vengono disattivate.
+- **Login** con email e password, sessione lunga. Niente link magico e, per ora, nessuna email: la password dimenticata si reimposta dal pannello di Supabase (procedura nel README). Le iscrizioni sono disattivate; l'account si crea dal pannello.
 - **Navigazione:** barra in basso con Home, Movimenti, **+**, Spostamenti, Altro.
 - **Home a riquadri:** ogni modulo fornisce i suoi riquadri, riordinabili.
 - **Impostazioni:**
