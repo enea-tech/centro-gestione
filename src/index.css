@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+
+/* Il tema scuro si attiva con la classe .dark su <html> (vedi core/impostazioni/useTema.ts). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --sfondo: #f6f7f9;
+  --superficie: #ffffff;
+  --testo: #0f172a;
+  --tenue: #5b6472;
+  --bordo: #e2e5ea;
+  --accento: #0f766e;
+  --entrata: #15803d;
+  --uscita: #b91c1c;
+  color-scheme: light;
+}
+
+.dark {
+  --sfondo: #0b0f14;
+  --superficie: #151b23;
+  --testo: #e8ecf1;
+  --tenue: #9aa4b2;
+  --bordo: #253040;
+  --accento: #2dd4bf;
+  --entrata: #4ade80;
+  --uscita: #f87171;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-sfondo: var(--sfondo);
+  --color-superficie: var(--superficie);
+  --color-testo: var(--testo);
+  --color-tenue: var(--tenue);
+  --color-bordo: var(--bordo);
+  --color-accento: var(--accento);
+  --color-entrata: var(--entrata);
+  --color-uscita: var(--uscita);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+}
+
+html,
+body {
+  background: var(--sfondo);
+  color: var(--testo);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Almeno 16px nei campi: sotto, Safari su iPhone fa lo zoom automatico. */
+input,
+select,
+textarea {
+  font-size: max(16px, 1rem);
+}

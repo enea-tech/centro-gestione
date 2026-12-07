@@ -1,0 +1,22 @@
+node_modules/
+dist/
+dev-dist/
+*.log
+
+# Segreti e dati veri: MAI nel repository (è pubblico)
+.env
+.env.*
+!.env.example
+backup*/
+*.backup.json
+
+# Test
+test-results/
+playwright-report/
+
+# Supabase locale
+supabase/.temp/
+supabase/.branches/
+
+.DS_Store
+.vscode/
