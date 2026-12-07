@@ -55,7 +55,13 @@ jobs:
         with:
           version: latest
       - run: supabase db start
-      - run: supabase test db
+      # I test falliti diventano annotazioni: si leggono nella pagina della CI anche senza login.
+      - run: |
+          set +e
+          supabase test db 2>&1 | tee risultato.txt
+          esito=${PIPESTATUS[0]}
+          grep -E "not ok|^# |Failed|ERROR" risultato.txt | head -20 | while read -r riga; do echo "::error::$riga"; done
+          exit $esito
 
   pubblica:
     name: Pubblica su GitHub Pages
