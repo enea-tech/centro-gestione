@@ -1,13 +1,7 @@
 // File GENERATO da Supabase (generate_typescript_types). Non modificarlo a mano:
 // dopo ogni migrazione si rigenera. "Relationships" omesse: l'app non usa join annidati.
 
-export type Json =
-  | string
-  | number
-  | boolean
-  | null
-  | { [key: string]: Json | undefined }
-  | Json[];
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type Database = {
   __InternalSupabase: {

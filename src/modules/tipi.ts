@@ -15,7 +15,9 @@ export type ManifestoModulo = {
   pagine: { percorso: string; titolo: string; componente: Componente }[];
   /** Voce nella barra in basso (al massimo due moduli ce l'hanno: a sinistra e a destra del "+"). */
   navigazione?: Collegamento;
-  /** Azioni proposte dal pulsante "+". */
+  /** Dove porta subito il "+" (vale quella del primo modulo che la dichiara). */
+  aggiuntaRapida?: string;
+  /** Altre azioni, nella pagina /aggiungi. */
   azioniRapide?: Collegamento[];
   /** Riquadri della Home. */
   riquadri?: { id: string; componente: Componente }[];

@@ -7,11 +7,17 @@ export const soldi: ManifestoModulo = {
   nome: 'Soldi',
   icona: Wallet,
   navigazione: { etichetta: 'Movimenti', percorso: '/soldi/movimenti', icona: ArrowLeftRight },
+  aggiuntaRapida: '/soldi/nuovo',
   pagine: [
     {
       percorso: '/soldi/movimenti',
       titolo: 'Movimenti',
       componente: lazy(() => import('./pages/PaginaMovimenti')),
+    },
+    {
+      percorso: '/soldi/nuovo',
+      titolo: 'Nuovo movimento',
+      componente: lazy(() => import('./pages/PaginaNuovo')),
     },
   ],
 };

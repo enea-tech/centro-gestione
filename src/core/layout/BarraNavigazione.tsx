@@ -7,6 +7,13 @@ const altro: Collegamento = { etichetta: 'Altro', percorso: '/altro', icona: Ell
 
 // I primi due moduli con una voce di navigazione vanno ai lati del "+"; gli altri stanno in "Altro".
 const [sinistra, destra] = moduli.flatMap((m) => (m.navigazione ? [m.navigazione] : []));
+const destinazionePiu = moduli.find((m) => m.aggiuntaRapida)?.aggiuntaRapida ?? '/aggiungi';
+
+// Safari su iPhone apre la tastiera solo se il focus arriva dentro il tocco: lo diamo a un campo
+// nascosto e la pagina di arrivo lo sposta sul suo campo importo (la tastiera resta aperta).
+function apriTastiera() {
+  document.getElementById('tastiera-anticipata')?.focus();
+}
 
 function Voce({ voce }: { voce: Collegamento | undefined }) {
   if (!voce) return <span />;
@@ -35,8 +42,16 @@ export function BarraNavigazione() {
       <div className="mx-auto grid max-w-xl grid-cols-5 items-center px-2 py-1">
         <Voce voce={home} />
         <Voce voce={sinistra} />
+        <input
+          id="tastiera-anticipata"
+          inputMode="decimal"
+          aria-hidden
+          tabIndex={-1}
+          className="pointer-events-none fixed top-0 left-0 size-px opacity-0"
+        />
         <NavLink
-          to="/aggiungi"
+          to={destinazionePiu}
+          onClick={apriTastiera}
           aria-label="Aggiungi"
           className="mx-auto flex size-14 items-center justify-center rounded-full bg-accento text-white shadow-lg dark:text-sfondo"
         >

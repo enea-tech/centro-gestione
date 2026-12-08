@@ -145,11 +145,11 @@ export function ultimoDaRipetere(recenti: Movimento[]): Movimento | undefined {
   return inseritiDaEnea(recenti)[0];
 }
 
-/** Categorie attive di un tipo, le più usate di recente per prime (le altre nell'ordine scelto da Enea). */
+/** Categorie attive di un tipo (nessuna per i trasferimenti), le più usate di recente per prime (le altre nell'ordine scelto da Enea). */
 export function categoriePerUso(
   categorie: Categoria[],
   recenti: Movimento[],
-  tipo: 'uscita' | 'entrata',
+  tipo: TipoMovimento,
 ): Categoria[] {
   const uso = new Map<string, number>();
   for (const m of inseritiDaEnea(recenti).slice(0, 100))
