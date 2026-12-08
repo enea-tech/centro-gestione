@@ -301,7 +301,7 @@ function Modulo({
               type="button"
               aria-pressed={campi.tipo === t.valore}
               onClick={() => cambiaTipo(t.valore)}
-              className={`min-h-11 rounded-lg text-sm font-medium ${campi.tipo === t.valore ? 'bg-superficie shadow-sm' : 'text-tenue'}`}
+              className={`min-h-11 rounded-lg text-sm font-medium ${campi.tipo === t.valore ? 'bg-superficie font-semibold shadow-sm ring-1 ring-bordo' : 'text-tenue'}`}
             >
               {t.etichetta}
             </button>

@@ -270,3 +270,6 @@ export type Riga<T extends keyof Pubblico['Tables'] | keyof Pubblico['Views']> =
 
 /** Dati per inserire una riga, es. NuovaRiga<'soldi_movimenti'>. */
 export type NuovaRiga<T extends keyof Pubblico['Tables']> = Pubblico['Tables'][T]['Insert'];
+
+/** Campi da cambiare in una riga (tutti facoltativi), es. ModificaRiga<'soldi_conti'>. */
+export type ModificaRiga<T extends keyof Pubblico['Tables']> = Pubblico['Tables'][T]['Update'];

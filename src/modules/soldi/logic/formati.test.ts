@@ -6,6 +6,7 @@ import {
   formattaEuro,
   importoPerCampo,
   leggiImporto,
+  leggiSaldo,
   limitiMese,
   nomeMese,
   oggi,
@@ -46,7 +47,21 @@ describe('leggiImporto', () => {
 
   it('importoPerCampo è il contrario di leggiImporto', () => {
     for (const cent of [5, 1250, 123456]) expect(leggiImporto(importoPerCampo(cent))).toBe(cent);
+    for (const cent of [0, -5, -1230, 99]) expect(leggiSaldo(importoPerCampo(cent))).toBe(cent);
   });
+});
+
+describe('leggiSaldo', () => {
+  it.each([
+    ['', 0],
+    ['0', 0],
+    ['0,00', 0],
+    ['125,50', 12550],
+    ['-12,30', -1230],
+    ['- 5', -500],
+  ])('"%s" → %i', (testo, atteso) => expect(leggiSaldo(testo)).toBe(atteso));
+
+  it('rifiuta il testo non numerico', () => expect(leggiSaldo('abc')).toBeNull());
 });
 
 describe('date', () => {

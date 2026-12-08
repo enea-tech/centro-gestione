@@ -75,29 +75,29 @@ export function icona(nome: string): LucideIcon {
 }
 
 /** Colori (tono 600 di Tailwind): leggibili con l'icona bianca sia col tema chiaro sia con quello scuro. */
-export const COLORI: Record<string, string> = {
-  red: '#dc2626',
-  orange: '#ea580c',
-  amber: '#d97706',
-  yellow: '#ca8a04',
-  lime: '#65a30d',
-  green: '#16a34a',
-  emerald: '#059669',
-  teal: '#0d9488',
-  cyan: '#0891b2',
-  sky: '#0284c7',
-  blue: '#2563eb',
-  indigo: '#4f46e5',
-  violet: '#7c3aed',
-  purple: '#9333ea',
-  fuchsia: '#c026d3',
-  pink: '#db2777',
-  rose: '#e11d48',
-  slate: '#475569',
-  zinc: '#52525b',
-  stone: '#57534e',
+export const COLORI: Record<string, { hex: string; nome: string }> = {
+  red: { hex: '#dc2626', nome: 'rosso' },
+  orange: { hex: '#ea580c', nome: 'arancione' },
+  amber: { hex: '#d97706', nome: 'ambra' },
+  yellow: { hex: '#ca8a04', nome: 'giallo' },
+  lime: { hex: '#65a30d', nome: 'lime' },
+  green: { hex: '#16a34a', nome: 'verde' },
+  emerald: { hex: '#059669', nome: 'smeraldo' },
+  teal: { hex: '#0d9488', nome: 'verde acqua' },
+  cyan: { hex: '#0891b2', nome: 'ciano' },
+  sky: { hex: '#0284c7', nome: 'azzurro' },
+  blue: { hex: '#2563eb', nome: 'blu' },
+  indigo: { hex: '#4f46e5', nome: 'indaco' },
+  violet: { hex: '#7c3aed', nome: 'viola' },
+  purple: { hex: '#9333ea', nome: 'porpora' },
+  fuchsia: { hex: '#c026d3', nome: 'fucsia' },
+  pink: { hex: '#db2777', nome: 'rosa' },
+  rose: { hex: '#e11d48', nome: 'rosa intenso' },
+  slate: { hex: '#475569', nome: 'ardesia' },
+  zinc: { hex: '#52525b', nome: 'grigio' },
+  stone: { hex: '#57534e', nome: 'pietra' },
 };
 
 export function colore(nome: string): string {
-  return COLORI[nome] ?? '#475569';
+  return COLORI[nome]?.hex ?? '#475569';
 }

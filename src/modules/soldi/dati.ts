@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { z } from 'zod';
-import type { NuovaRiga, Riga } from '@/core/database.types';
+import type { ModificaRiga, NuovaRiga, Riga } from '@/core/database.types';
 import { supabase } from '@/core/supabase';
 import { limitiMese } from './logic/formati';
 import type { Movimento } from './logic/movimenti';
@@ -186,26 +186,37 @@ export async function ripristinaMovimenti(righe: Movimento[]): Promise<void> {
   await esegui(supabase.from('soldi_movimenti').insert(righe));
 }
 
-export async function salvaConto({
-  id,
-  dati,
-}: {
-  id?: string;
-  dati: NuovaRiga<'soldi_conti'>;
-}): Promise<void> {
-  if (id) await esegui(supabase.from('soldi_conti').update(dati).eq('id', id));
-  else await esegui(supabase.from('soldi_conti').insert(dati));
+export async function creaConto(dati: NuovaRiga<'soldi_conti'>): Promise<void> {
+  await esegui(supabase.from('soldi_conti').insert(dati));
 }
 
-export async function salvaCategoria({
+export async function aggiornaConto({
   id,
   dati,
 }: {
-  id?: string;
-  dati: NuovaRiga<'soldi_categorie'>;
+  id: string;
+  dati: ModificaRiga<'soldi_conti'>;
 }): Promise<void> {
-  if (id) await esegui(supabase.from('soldi_categorie').update(dati).eq('id', id));
-  else await esegui(supabase.from('soldi_categorie').insert(dati));
+  await esegui(supabase.from('soldi_conti').update(dati).eq('id', id));
+}
+
+export async function creaCategoria(dati: NuovaRiga<'soldi_categorie'>): Promise<void> {
+  await esegui(supabase.from('soldi_categorie').insert(dati));
+}
+
+export async function aggiornaCategoria({
+  id,
+  dati,
+}: {
+  id: string;
+  dati: ModificaRiga<'soldi_categorie'>;
+}): Promise<void> {
+  await esegui(supabase.from('soldi_categorie').update(dati).eq('id', id));
+}
+
+/** Si può solo se la categoria non è mai stata usata (altrimenti il database rifiuta: 23503). */
+export async function eliminaCategoria(id: string): Promise<void> {
+  await esegui(supabase.from('soldi_categorie').delete().eq('id', id));
 }
 
 /** Nuovo ordine di conti o categorie: la posizione nell'elenco diventa "ordine". */

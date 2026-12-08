@@ -12,7 +12,13 @@ export type ManifestoModulo = {
   nome: string;
   icona: LucideIcon;
   /** Pagine del modulo. Il percorso inizia con "/<id>/". */
-  pagine: { percorso: string; titolo: string; componente: Componente }[];
+  pagine: {
+    percorso: string;
+    titolo: string;
+    componente: Componente;
+    /** true = non compare nel menu Altro (es. il modulo di aggiunta, aperto dal "+"). */
+    nascosta?: boolean;
+  }[];
   /** Voce nella barra in basso (al massimo due moduli ce l'hanno: a sinistra e a destra del "+"). */
   navigazione?: Collegamento;
   /** Dove porta subito il "+" (vale quella del primo modulo che la dichiara). */

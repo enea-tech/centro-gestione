@@ -7,11 +7,13 @@ type Riga = { percorso: string; titolo: string; Icona: typeof Settings };
 
 const righe: Riga[] = [
   ...moduli.flatMap((m) =>
-    m.pagine.map((p) => ({
-      percorso: p.percorso,
-      titolo: `${m.nome} · ${p.titolo}`,
-      Icona: m.icona,
-    })),
+    m.pagine
+      .filter((p) => !p.nascosta)
+      .map((p) => ({
+        percorso: p.percorso,
+        titolo: `${m.nome} · ${p.titolo}`,
+        Icona: m.icona,
+      })),
   ),
   { percorso: '/impostazioni', titolo: 'Impostazioni', Icona: Settings },
 ];

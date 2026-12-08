@@ -179,6 +179,19 @@ async function preparaSupabase(page: Page, { configurato }: { configurato: boole
       if (tabella === 'impostazioni') tabelle.impostazioni = nuove;
       else righe.push(...nuove.map((r) => movimento({ ...r })));
     }
+    // Come il database vero: una categoria usata non si cancella (FK, codice 23503).
+    if (
+      metodo === 'DELETE' &&
+      tabella === 'soldi_categorie' &&
+      filtra(righe, url.searchParams).some((c) =>
+        tabelle.soldi_movimenti?.some((m) => m.categoria_id === c.id),
+      )
+    )
+      return route.fulfill({
+        status: 409,
+        headers: CORS,
+        json: { code: '23503', message: 'violates foreign key constraint' },
+      });
     if (metodo === 'DELETE') {
       const via = new Set(filtra(righe, url.searchParams).map((r) => r.id));
       tabelle[tabella] = righe.filter((r) => !via.has(r.id) && !via.has(r.movimento_padre_id));
@@ -300,4 +313,28 @@ test('eliminare chiede conferma e si può annullare', async ({ page }) => {
   await expect(page.getByRole('link', { name: /Caffè/ })).toBeVisible();
   const ripristino = scritture.findLast((s) => s.metodo === 'POST')?.corpo as Riga[];
   expect(ripristino[0]).toMatchObject({ id: CAFFE, importo_cent: 120 });
+});
+
+test('gestione: nuovo conto e categoria già usata che non si può eliminare', async ({ page }) => {
+  const { scritture } = await preparaSupabase(page, { configurato: true });
+  await page.goto('./#/soldi/conti');
+
+  await expect(page.getByText('197,30 €').first()).toBeVisible();
+  await page.getByRole('button', { name: 'Nuovo conto' }).click();
+  await page.getByLabel('Nome').fill('Satispay');
+  await page.getByLabel('Tipo').selectOption('app');
+  await page.getByLabel('Saldo iniziale (€)').fill('20');
+  await page.getByRole('button', { name: 'Salva' }).click();
+  expect(scritture.find((s) => s.tabella === 'soldi_conti')?.corpo).toMatchObject({
+    nome: 'Satispay',
+    tipo: 'app',
+    saldo_iniziale_cent: 2000,
+  });
+
+  await page.goto('./#/soldi/categorie');
+  await page.getByRole('button', { name: 'Bar e ristoranti', exact: true }).click();
+  page.once('dialog', (finestra) => void finestra.accept());
+  await page.getByRole('button', { name: 'Elimina' }).click();
+  await expect(page.getByRole('alert')).toContainText('puoi archiviarla');
+  await expect(page.getByRole('button', { name: 'Bar e ristoranti', exact: true })).toBeVisible();
 });

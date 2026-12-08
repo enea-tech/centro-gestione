@@ -18,6 +18,23 @@ export const soldi: ManifestoModulo = {
       percorso: '/soldi/nuovo',
       titolo: 'Nuovo movimento',
       componente: lazy(() => import('./pages/PaginaNuovo')),
+      nascosta: true,
+    },
+    {
+      percorso: '/soldi/conti',
+      titolo: 'Conti',
+      componente: lazy(() => import('./pages/PaginaConti')),
+    },
+    {
+      percorso: '/soldi/categorie',
+      titolo: 'Categorie',
+      componente: lazy(() => import('./pages/PaginaCategorie')),
+    },
+    {
+      percorso: '/soldi/preferiti',
+      titolo: 'Preferiti',
+      componente: lazy(() => import('./pages/PaginaPreferiti')),
     },
   ],
+  riquadri: [{ id: 'soldi-saldi', componente: lazy(() => import('./riquadri/RiquadroSoldi')) }],
 };

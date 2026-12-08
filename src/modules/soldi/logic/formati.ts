@@ -33,7 +33,9 @@ export function formattaEuro(cent: number): string {
 
 /** 1250 → "12,50": il testo da rimettere nel campo quando si modifica un movimento. */
 export function importoPerCampo(cent: number): string {
-  return `${Math.trunc(cent / 100)},${(cent % 100).toString().padStart(2, '0')}`;
+  const assoluto = Math.abs(cent);
+  const testo = `${Math.trunc(assoluto / 100)},${(assoluto % 100).toString().padStart(2, '0')}`;
+  return cent < 0 ? `-${testo}` : testo;
 }
 
 /**
@@ -48,6 +50,18 @@ export function leggiImporto(testo: string): number | null {
   if (!parti) return null;
   const cent = Number(parti[1]) * 100 + Number((parti[2] ?? '').padEnd(2, '0'));
   return cent > 0 && cent <= IMPORTO_MASSIMO_CENT ? cent : null;
+}
+
+/**
+ * Come leggiImporto, ma per un saldo: vuoto o zero valgono 0 e si accetta il meno davanti
+ * (un conto corrente può andare in rosso). null se non è un numero valido.
+ */
+export function leggiSaldo(testo: string): number | null {
+  const t = testo.trim();
+  if (/^-?0*([.,]0*)?$/.test(t)) return 0;
+  const negativo = t.startsWith('-');
+  const cent = leggiImporto(negativo ? t.slice(1) : t);
+  return cent === null ? null : negativo ? -cent : cent;
 }
 
 /** Data di oggi a Roma, "AAAA-MM-GG" (come la colonna date del database). */

@@ -5,7 +5,7 @@ import { Pagina } from '@/ui/Pagina';
 import { Pulsante } from '@/ui/Pulsante';
 import { preparaSoldi, useScrittura } from '../dati';
 import { useImpostazioniSoldi } from '../impostazioni';
-import { leggiImporto, oggi } from '../logic/formati';
+import { leggiSaldo, oggi } from '../logic/formati';
 import { categoriePredefinite } from '../logic/predefiniti';
 
 /** Mostra le pagine Soldi solo dopo il primo avvio guidato. */
@@ -30,11 +30,6 @@ export function Errore({ errore, riprova }: { errore: unknown; riprova: () => vo
       </Pulsante>
     </div>
   );
-}
-
-// Vuoto vale 0: si può partire anche senza soldi su un conto.
-function leggiSaldo(testo: string): number | null {
-  return testo.trim() === '' || /^0+([.,]0*)?$/.test(testo.trim()) ? 0 : leggiImporto(testo);
 }
 
 const nomiCategorie = categoriePredefinite(() => '').filter((c) => !c.padre_id);
