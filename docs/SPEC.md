@@ -110,7 +110,7 @@ Cosa fa l'app, modello dei dati e schermate. Le regole di lavoro sono in `CLAUDE
 
 - Formati italiani: `1.234,56 €`, `lun 7 dic 2026`, settimana dal lunedì, fuso Europe/Rome.
 - **Aggiunta rapida (+):**
-  - il tastierino numerico si apre subito;
+  - il "+" apre direttamente il modulo della spesa (si passa a entrata o trasferimento da lì) e il tastierino numerico si apre subito;
   - conto e categoria proposti in base alle abitudini;
   - una spesa si salva in ≤ 3 tocchi e < 5 secondi;
   - pulsante "Ripeti l'ultima" e preferiti.
@@ -217,6 +217,17 @@ Cosa fa l'app, modello dei dati e schermate. Le regole di lavoro sono in `CLAUDE
 | ricorrenza_id, data_prevista | uuid?, date? | Unici insieme: niente doppioni |
 | busta_paga_id | uuid? | Voce di una busta paga |
 | collegamento_modulo, collegamento_id | text?, uuid? | Riferimento generico a un altro modulo, senza FK |
+
+**`soldi_preferiti`** (modelli per l'aggiunta rapida)
+
+| Campo | Tipo | Note |
+|---|---|---|
+| nome | text | Es. "Caffè al bar" |
+| tipo | text | uscita, entrata, trasferimento |
+| importo_cent | bigint? | Vuoto = l'importo si scrive ogni volta |
+| conto_id, conto_arrivo_id?, categoria_id? | uuid | Stesse regole dei movimenti |
+| descrizione | text? | |
+| ordine | int | |
 
 **`soldi_budget`**
 

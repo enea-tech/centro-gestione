@@ -3,7 +3,6 @@ import { z } from 'zod';
 import type { ModificaRiga, NuovaRiga, Riga } from '@/core/database.types';
 import { supabase } from '@/core/supabase';
 import { limitiMese } from './logic/formati';
-import type { Movimento } from './logic/movimenti';
 import { categoriePredefinite } from './logic/predefiniti';
 
 // Tutte le chiavi iniziano con 'soldi': dopo ogni scrittura si ricarica tutto il modulo.
@@ -168,22 +167,9 @@ export async function salvaMovimento({
   return id;
 }
 
-/** Elimina un movimento (e le sue righe figlie). Restituisce le righe per poterle rimettere con "Annulla". */
-export async function eliminaMovimento(id: string): Promise<Movimento[]> {
-  const sicuro = schemaId.parse(id);
-  const righe = await leggi(
-    supabase
-      .from('soldi_movimenti')
-      .select('*')
-      .or(`id.eq.${sicuro},movimento_padre_id.eq.${sicuro}`),
-  );
-  await esegui(supabase.from('soldi_movimenti').delete().eq('id', sicuro));
-  // Prima il movimento, poi i figli che lo puntano.
-  return [...righe.filter((r) => r.id === sicuro), ...righe.filter((r) => r.id !== sicuro)];
-}
-
-export async function ripristinaMovimenti(righe: Movimento[]): Promise<void> {
-  await esegui(supabase.from('soldi_movimenti').insert(righe));
+/** Elimina un movimento; le righe figlie (es. la commissione) se ne vanno con lui. */
+export async function eliminaMovimento(id: string): Promise<void> {
+  await esegui(supabase.from('soldi_movimenti').delete().eq('id', id));
 }
 
 export async function creaConto(dati: NuovaRiga<'soldi_conti'>): Promise<void> {

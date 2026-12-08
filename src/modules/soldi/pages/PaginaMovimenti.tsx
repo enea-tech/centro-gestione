@@ -27,6 +27,7 @@ import {
 } from '../logic/movimenti';
 import { Avviso } from '../ui/Avviso';
 import { Bollino } from '../ui/Bollino';
+import { useInEliminazione } from '../ui/eliminazioni';
 import { ConSoldiPronto, Errore } from './PrimoAvvio';
 
 export default function PaginaMovimenti() {
@@ -51,7 +52,16 @@ function Movimenti() {
   const fallita = letture.find((l) => l.isError);
   const pronti = movimenti.data && conti.data && categorie.data && saldi.data;
 
-  const filtrati = pronti ? filtraMovimenti(movimenti.data, filtri, categorie.data) : [];
+  const nascosti = useInEliminazione();
+  const filtrati = pronti
+    ? filtraMovimenti(
+        movimenti.data.filter(
+          (m) => !nascosti.has(m.id) && !nascosti.has(m.movimento_padre_id ?? ''),
+        ),
+        filtri,
+        categorie.data,
+      )
+    : [];
   const giorni = raggruppaPerGiorno(filtrati);
   const { entrateCent, usciteCent } = totali(filtrati);
   const filtriAttivi = Object.values(filtri).filter(Boolean).length;

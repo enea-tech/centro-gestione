@@ -296,23 +296,38 @@ test('trasferimento con commissione: due righe collegate', async ({ page }) => {
   });
 });
 
-test('eliminare chiede conferma e si può annullare', async ({ page }) => {
+test('eliminare chiede conferma, si può annullare e parte solo dopo qualche secondo', async ({
+  page,
+}) => {
   const { scritture } = await preparaSupabase(page, { configurato: true });
+  await page.clock.install();
   await page.goto('./#/soldi/movimenti');
+  const caffe = page.getByRole('link', { name: /Caffè/ });
+  const cancellazioni = () =>
+    scritture.filter((s) => s.metodo === 'DELETE' && s.url.search.includes(CAFFE)).length;
 
-  await page.getByRole('link', { name: /Caffè/ }).click();
-  await expect(page.getByRole('heading', { name: 'Modifica' })).toBeVisible();
-  page.once('dialog', (finestra) => void finestra.accept());
-  await page.getByRole('button', { name: 'Elimina' }).click();
+  async function elimina() {
+    await caffe.click();
+    await expect(page.getByRole('heading', { name: 'Modifica' })).toBeVisible();
+    page.once('dialog', (finestra) => void finestra.accept());
+    await page.getByRole('button', { name: 'Elimina' }).click();
+    await expect(page.getByRole('status')).toContainText('Movimento eliminato');
+    await expect(caffe).toHaveCount(0);
+  }
 
-  await expect(page.getByRole('status')).toContainText('Movimento eliminato');
-  await expect(page.getByRole('link', { name: /Caffè/ })).toHaveCount(0);
-  expect(scritture.some((s) => s.metodo === 'DELETE' && s.url.search.includes(CAFFE))).toBe(true);
-
+  // Con Annulla torna e al database non arriva niente.
+  await elimina();
   await page.getByRole('button', { name: 'Annulla' }).click();
-  await expect(page.getByRole('link', { name: /Caffè/ })).toBeVisible();
-  const ripristino = scritture.findLast((s) => s.metodo === 'POST')?.corpo as Riga[];
-  expect(ripristino[0]).toMatchObject({ id: CAFFE, importo_cent: 120 });
+  await expect(caffe).toBeVisible();
+  await page.clock.fastForward(10_000);
+  expect(cancellazioni()).toBe(0);
+
+  // Senza Annulla si cancella davvero, ma solo dopo il tempo per ripensarci.
+  await elimina();
+  expect(cancellazioni()).toBe(0);
+  await page.clock.fastForward(10_000);
+  await expect.poll(cancellazioni).toBe(1);
+  await expect(caffe).toHaveCount(0);
 });
 
 test('gestione: nuovo conto e categoria già usata che non si può eliminare', async ({ page }) => {

@@ -25,12 +25,14 @@ Legenda: [x] fatto · [ ] da fare. Alla fine di ogni fase ci si ferma e si aspet
 - **Traguardo:** apro il link sull'iPhone, aggiungo l'app alla Home, faccio login e vedo la Home vuota.
 
 ## Fase 2 – Soldi: base
-- [ ] Migrazioni: conti, categorie (con quelle di sistema), movimenti, vista saldi
-- [ ] Logica con test: saldi, trasferimenti, formati italiani, arrotondamenti
-- [ ] Primo avvio guidato (conti, giorno di paga, categorie)
-- [ ] Aggiunta rapida (≤ 3 tocchi), "Ripeti l'ultima", preferiti
-- [ ] Lista movimenti per giorno, filtri, ricerca, modifica/duplica/elimina con "Annulla"
-- [ ] Gestione di conti e categorie
+- [x] Migrazioni: conti, categorie (con quelle di sistema), movimenti, preferiti, vista saldi + test pgTAP
+- [x] Logica con test: saldi, trasferimenti, formati italiani, importi senza float
+- [x] Primo avvio guidato (conti, giorno di paga, categorie)
+- [x] Aggiunta rapida (≤ 3 tocchi), "Ripeti l'ultima", preferiti, bozza se manca la rete
+- [x] Lista movimenti per giorno, filtri, ricerca, modifica/duplica/elimina con "Annulla"
+- [x] Gestione di conti, categorie e preferiti; riquadro Soldi nella Home
+- [x] Test e2e su iPhone (WebKit) dei percorsi principali, con Supabase finto
+- [ ] **Una settimana di uso vero da parte di Enea**
 - **Traguardo:** uso l'app per una settimana con le mie spese vere senza intoppi.
 
 ## Fase 3 – Soldi: controllo
@@ -78,3 +80,6 @@ Legenda: [x] fatto · [ ] da fare. Alla fine di ogni fase ci si ferma e si aspet
 ## Idee (emerse durante il lavoro)
 - Festivi nazionali nel calcolo del giorno di paga (oggi si considerano solo sabato e domenica)
 - Server email gratuito (es. Brevo) collegato a Supabase: recupero password con codice dall'iPhone. Utile insieme alle notifiche
+- Quadratura (Fase 3): se i soldi veri sono **più** di quelli previsti, serve una categoria di sistema "Non registrato" anche tra le entrate (oggi c'è solo tra le uscite)
+- Modifica di un trasferimento con commissione in un solo passo (funzione SQL), oggi sono due chiamate
+- Nomi italiani anche per le icone lette da VoiceOver (oggi i colori sì, le icone hanno il nome inglese)

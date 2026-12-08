@@ -9,6 +9,9 @@ export type Avviso = {
   azione?: { etichetta: string; esegui: () => void };
 };
 
+/** Tempo per toccare "Annulla" (uguale al ritardo delle eliminazioni). */
+export const DURATA_ANNULLA = 8000;
+
 let attuale: Avviso | null = null;
 let timer: ReturnType<typeof setTimeout> | undefined;
 const ascoltatori = new Set<() => void>();
@@ -22,7 +25,7 @@ export function mostraAvviso(testo: string, azione?: Avviso['azione']) {
   clearTimeout(timer);
   cambia({ id: Date.now(), testo, azione });
   // Con "Annulla" resta più a lungo: il tempo di accorgersi dell'errore.
-  timer = setTimeout(() => cambia(null), azione ? 8000 : 3000);
+  timer = setTimeout(() => cambia(null), azione ? DURATA_ANNULLA : 3000);
 }
 
 export function chiudiAvviso() {

@@ -32,3 +32,10 @@ Una riga per scelta: cosa e perché. Le più recenti in fondo.
 | 2026-12-07 | Aggiornamento PWA "a richiesta" con controllo ogni ora | Una nuova versione non deve interrompere un inserimento a metà |
 | 2026-12-07 | Recharts e date-fns si installano nelle fasi in cui servono | Nessuna dipendenza inutile nella Fase 1 |
 | 2026-12-07 | Niente recupero password via email (tolto l'OTP); si reimposta dal pannello Supabase | Sul piano gratuito i modelli email non si modificano senza SMTP proprio; utente unico, recupero raro. Scelta di Enea |
+| 2026-12-08 | Il "+" apre subito il modulo della spesa; un campo nascosto riceve il focus nel tocco | Su iPhone Safari apre la tastiera solo se il focus arriva dentro il tocco |
+| 2026-12-08 | Conto e categoria proposti = i più usati negli ultimi 30 movimenti di quel tipo | Semplice, prevedibile, e impara dalle abitudini |
+| 2026-12-08 | Lista caricata un mese alla volta; filtri e ricerca nel telefono | Pochi dati al mese: veloce e senza query complicate |
+| 2026-12-08 | Vista `soldi_saldi` con colonne `bigint` (migrazione dedicata) | `sum()` su bigint dà `numeric`: i centesimi devono restare interi ovunque |
+| 2026-12-08 | Commissione inserita insieme al trasferimento (stesso comando, id creati nel telefono) | O entrano tutte e due o nessuna |
+| 2026-12-08 | Bozza del modulo salvata nel telefono (localStorage) | Senza rete il modulo resta compilato |
+| 2026-12-08 | Test dei database falliti mostrati come annotazioni nella CI | Si leggono senza login a GitHub |

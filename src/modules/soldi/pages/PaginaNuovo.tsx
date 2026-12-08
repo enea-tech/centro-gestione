@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { useQueryClient } from '@tanstack/react-query';
 import { Copy, Repeat, Star, Trash2 } from 'lucide-react';
 import { messaggioErrore } from '@/core/errori/messaggi';
 import { Campo } from '@/ui/Campo';
@@ -8,7 +7,6 @@ import { Pagina } from '@/ui/Pagina';
 import { Pulsante } from '@/ui/Pulsante';
 import {
   eliminaMovimento,
-  ripristinaMovimenti,
   salvaMovimento,
   salvaPreferito,
   useCategorie,
@@ -33,6 +31,7 @@ import {
 } from '../logic/movimenti';
 import { Avviso } from '../ui/Avviso';
 import { mostraAvviso } from '../ui/avvisi';
+import { annullaEliminazione, eliminaDopo } from '../ui/eliminazioni';
 import { Bollino } from '../ui/Bollino';
 import { ConSoldiPronto, Errore } from './PrimoAvvio';
 
@@ -159,7 +158,6 @@ function Modulo({
   preferiti: Preferito[];
 }) {
   const navigate = useNavigate();
-  const queryClient = useQueryClient();
   const [campi, setCampi] = useState(iniziali);
   const [errore, setErrore] = useState<string | null>(null);
   const [tutteLeCategorie, setTutteLeCategorie] = useState(false);
@@ -259,23 +257,13 @@ function Modulo({
     navigate('/soldi/movimenti', { replace: true });
   }
 
-  async function elimina() {
+  function elimina() {
     if (!idModifica || !window.confirm('Eliminare questo movimento?')) return;
-    let righe: Movimento[];
-    try {
-      righe = await eliminazione.mutateAsync(idModifica);
-    } catch {
-      return;
-    }
+    const id = idModifica;
+    eliminaDopo(id, () => eliminazione.mutateAsync(id));
     mostraAvviso('Movimento eliminato', {
       etichetta: 'Annulla',
-      esegui: () => {
-        ripristinaMovimenti(righe)
-          .then(() => queryClient.invalidateQueries({ queryKey: ['soldi'] }))
-          .catch((e: unknown) =>
-            mostraAvviso(`Non sono riuscito a rimetterlo. ${messaggioErrore(e)}`),
-          );
-      },
+      esegui: () => annullaEliminazione(id),
     });
     navigate('/soldi/movimenti', { replace: true });
   }
@@ -532,7 +520,7 @@ function Modulo({
               variante="pericolo"
               className="flex items-center justify-center gap-2"
               disabled={inCorso}
-              onClick={() => void elimina()}
+              onClick={elimina}
             >
               <Trash2 aria-hidden size={18} /> Elimina
             </Pulsante>

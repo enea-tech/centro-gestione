@@ -5,7 +5,7 @@ Il prompt originale completo è in `Prompt.md`.
 
 ## Stato attuale
 
-- **Fase corrente:** 2 – Soldi base (in corso). Fase 1 chiusa l'8 dic 2026 (app online su GitHub Pages).
+- **Fase corrente:** 2 – Soldi base: sviluppo finito l'8 dic 2026, in attesa della settimana di prova e dell'OK di Enea. Fase 1 chiusa l'8 dic 2026.
 - Dettaglio di cosa è fatto e cosa manca: `docs/ROADMAP.md`.
 
 ## Chi è l'utente
@@ -74,6 +74,8 @@ npm run lint       # ESLint (con confini tra moduli) + tsc
 npm run icone      # rigenera le icone PWA da public/logo.svg
 ```
 
+- `e2e/soldi.spec.ts` simula sessione e database in memoria (`preparaSupabase`): per un nuovo percorso si aggiungono lì le tabelle finte.
+- Le pagine di un modulo con `nascosta: true` nel registro non compaiono in Altro; `aggiuntaRapida` dice dove porta il "+".
 - I test RLS (pgTAP, `supabase/tests/database/`) richiedono Docker: girano solo in GitHub Actions (`supabase db start && supabase test db`). Sul PC di Enea Docker non c'è.
 - TypeScript resta su 6.0.x finché `typescript-eslint` non supporta la 7.
 - `package.json` ha un `overrides` per `glob` dentro `workbox-build` (vulnerabilità moderate); toglierlo quando `vite-plugin-pwa` aggiorna workbox.
