@@ -128,6 +128,9 @@ export type Database = {
       };
       soldi_movimenti: {
         Row: {
+          busta_paga_id: string | null;
+          data_prevista: string | null;
+          ricorrenza_id: string | null;
           aggiornato_il: string;
           categoria_id: string | null;
           collegamento_id: string | null;
@@ -150,6 +153,9 @@ export type Database = {
           user_id: string;
         };
         Insert: {
+          busta_paga_id?: string | null;
+          data_prevista?: string | null;
+          ricorrenza_id?: string | null;
           aggiornato_il?: string;
           categoria_id?: string | null;
           collegamento_id?: string | null;
@@ -172,6 +178,9 @@ export type Database = {
           user_id?: string;
         };
         Update: {
+          busta_paga_id?: string | null;
+          data_prevista?: string | null;
+          ricorrenza_id?: string | null;
           aggiornato_il?: string;
           categoria_id?: string | null;
           collegamento_id?: string | null;
@@ -240,6 +249,207 @@ export type Database = {
         };
         Relationships: [];
       };
+      soldi_budget: {
+        Row: {
+          aggiornato_il: string;
+          categoria_id: string | null;
+          creato_il: string;
+          id: string;
+          importo_mensile_cent: number;
+          user_id: string;
+          valido_dal: string;
+        };
+        Insert: {
+          aggiornato_il?: string;
+          categoria_id?: string | null;
+          creato_il?: string;
+          id?: string;
+          importo_mensile_cent: number;
+          user_id?: string;
+          valido_dal: string;
+        };
+        Update: {
+          aggiornato_il?: string;
+          categoria_id?: string | null;
+          creato_il?: string;
+          id?: string;
+          importo_mensile_cent?: number;
+          user_id?: string;
+          valido_dal?: string;
+        };
+        Relationships: [];
+      };
+      soldi_buste_paga: {
+        Row: {
+          aggiornato_il: string;
+          conto_id: string;
+          creato_il: string;
+          data_accredito: string;
+          id: string;
+          mese_riferimento: string;
+          netto_cent: number;
+          nota: string | null;
+          user_id: string;
+        };
+        Insert: {
+          aggiornato_il?: string;
+          conto_id: string;
+          creato_il?: string;
+          data_accredito: string;
+          id?: string;
+          mese_riferimento: string;
+          netto_cent: number;
+          nota?: string | null;
+          user_id?: string;
+        };
+        Update: {
+          aggiornato_il?: string;
+          conto_id?: string;
+          creato_il?: string;
+          data_accredito?: string;
+          id?: string;
+          mese_riferimento?: string;
+          netto_cent?: number;
+          nota?: string | null;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      soldi_obiettivi: {
+        Row: {
+          aggiornato_il: string;
+          archiviato: boolean;
+          conto_id: string;
+          creato_il: string;
+          id: string;
+          nome: string;
+          obiettivo_cent: number;
+          scadenza: string | null;
+          user_id: string;
+        };
+        Insert: {
+          aggiornato_il?: string;
+          archiviato?: boolean;
+          conto_id: string;
+          creato_il?: string;
+          id?: string;
+          nome: string;
+          obiettivo_cent: number;
+          scadenza?: string | null;
+          user_id?: string;
+        };
+        Update: {
+          aggiornato_il?: string;
+          archiviato?: boolean;
+          conto_id?: string;
+          creato_il?: string;
+          id?: string;
+          nome?: string;
+          obiettivo_cent?: number;
+          scadenza?: string | null;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      soldi_quadrature: {
+        Row: {
+          aggiornato_il: string;
+          conto_id: string;
+          creato_il: string;
+          differenza_cent: number | null;
+          id: string;
+          momento: string;
+          movimento_correzione_id: string | null;
+          nota: string | null;
+          saldo_previsto_cent: number;
+          saldo_reale_cent: number;
+          user_id: string;
+        };
+        Insert: {
+          aggiornato_il?: string;
+          conto_id: string;
+          creato_il?: string;
+          differenza_cent?: never;
+          id?: string;
+          momento?: string;
+          movimento_correzione_id?: string | null;
+          nota?: string | null;
+          saldo_previsto_cent: number;
+          saldo_reale_cent: number;
+          user_id?: string;
+        };
+        Update: {
+          aggiornato_il?: string;
+          conto_id?: string;
+          creato_il?: string;
+          differenza_cent?: never;
+          id?: string;
+          momento?: string;
+          movimento_correzione_id?: string | null;
+          nota?: string | null;
+          saldo_previsto_cent?: number;
+          saldo_reale_cent?: number;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      soldi_ricorrenze: {
+        Row: {
+          aggiornato_il: string;
+          attiva: boolean;
+          categoria_id: string | null;
+          conto_arrivo_id: string | null;
+          conto_id: string;
+          creato_il: string;
+          data_fine: string | null;
+          data_inizio: string;
+          descrizione: string;
+          id: string;
+          importo_cent: number;
+          intervallo: number;
+          prossima_data: string;
+          tipo: string;
+          unita: string;
+          user_id: string;
+        };
+        Insert: {
+          aggiornato_il?: string;
+          attiva?: boolean;
+          categoria_id?: string | null;
+          conto_arrivo_id?: string | null;
+          conto_id: string;
+          creato_il?: string;
+          data_fine?: string | null;
+          data_inizio: string;
+          descrizione: string;
+          id?: string;
+          importo_cent: number;
+          intervallo?: number;
+          prossima_data: string;
+          tipo: string;
+          unita: string;
+          user_id?: string;
+        };
+        Update: {
+          aggiornato_il?: string;
+          attiva?: boolean;
+          categoria_id?: string | null;
+          conto_arrivo_id?: string | null;
+          conto_id?: string;
+          creato_il?: string;
+          data_fine?: string | null;
+          data_inizio?: string;
+          descrizione?: string;
+          id?: string;
+          importo_cent?: number;
+          intervallo?: number;
+          prossima_data?: string;
+          tipo?: string;
+          unita?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       soldi_saldi: {
@@ -252,7 +462,20 @@ export type Database = {
         Relationships: [];
       };
     };
-    Functions: { [_ in never]: never };
+    Functions: {
+      soldi_salva_busta_paga: {
+        Args: {
+          p_conto_id: string;
+          p_data_accredito: string;
+          p_id: string;
+          p_mese_riferimento: string;
+          p_netto_cent: number;
+          p_nota: string;
+          p_voci: Json;
+        };
+        Returns: string;
+      };
+    };
     Enums: { [_ in never]: never };
     CompositeTypes: { [_ in never]: never };
   };
