@@ -84,6 +84,18 @@ function Caricamento() {
   } else {
     iniziali = leggiBozza() ?? predefiniti(tipoRichiesto ?? 'uscita', dati);
   }
+  // ?a=<conto>: versamento verso un conto (es. dagli Obiettivi)
+  const arrivo = parametri.get('a');
+  const attivi = contiAttivi(dati.conti);
+  if (!sorgente.data && arrivo && attivi.some((c) => c.id === arrivo)) {
+    const base = predefiniti('trasferimento', dati);
+    iniziali = {
+      ...base,
+      contoArrivoId: arrivo,
+      contoId:
+        base.contoId === arrivo ? (attivi.find((c) => c.id !== arrivo)?.id ?? '') : base.contoId,
+    };
+  }
 
   return (
     <Modulo

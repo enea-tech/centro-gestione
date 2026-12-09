@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
-import { useConti, useSaldi } from '../dati';
+import { useConti, useGeneraRicorrenti, useSaldi } from '../dati';
 import { useImpostazioniSoldi } from '../impostazioni';
 import { contiAttivi, saldiPerConto, saldoTotale } from '../logic/conti';
 import { formattaEuro } from '../logic/formati';
@@ -11,6 +11,7 @@ export default function RiquadroSoldi() {
   const { lettura } = useImpostazioniSoldi();
   const conti = useConti();
   const saldi = useSaldi();
+  useGeneraRicorrenti();
   const classe = 'block rounded-2xl border border-bordo bg-superficie p-4';
 
   if (lettura.data && !lettura.data.primoAvvioCompletato)

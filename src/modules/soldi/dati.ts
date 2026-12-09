@@ -1,8 +1,10 @@
+import { useEffect } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { z } from 'zod';
 import type { ModificaRiga, NuovaRiga, Riga } from '@/core/database.types';
 import { supabase } from '@/core/supabase';
-import { limitiMese } from './logic/formati';
+import { scadenze } from './logic/controllo';
+import { limitiMese, oggi } from './logic/formati';
 import { categoriePredefinite } from './logic/predefiniti';
 
 // Tutte le chiavi iniziano con 'soldi': dopo ogni scrittura si ricarica tutto il modulo.
@@ -54,8 +56,13 @@ export function usePreferiti() {
 /** Movimenti di un mese "AAAA-MM". */
 export function useMovimentiMese(mese: string) {
   const { da, a } = limitiMese(mese);
+  return useMovimentiTra(da, a);
+}
+
+/** Movimenti dal giorno `da` al giorno `a` compresi (es. un mese di budget). */
+export function useMovimentiTra(da: string, a: string) {
   return useQuery({
-    queryKey: [...MODULO, 'movimenti', mese],
+    queryKey: [...MODULO, 'movimenti', da, a],
     queryFn: () =>
       leggi(supabase.from('soldi_movimenti').select('*').gte('data', da).lte('data', a)),
   });
@@ -272,4 +279,261 @@ export async function preparaSoldi({
       supabase.from('soldi_categorie').insert(categoriePredefinite(() => crypto.randomUUID())),
     );
   }
+}
+
+// ───────────── Fase 3: da confermare e ricorrenze ─────────────
+
+/** Movimenti "da confermare" di tutti i mesi (es. creati dalle ricorrenze). */
+export function useDaConfermare() {
+  return useQuery({
+    queryKey: [...MODULO, 'da_confermare'],
+    queryFn: () =>
+      leggi(
+        supabase.from('soldi_movimenti').select('*').eq('stato', 'da_confermare').order('data'),
+      ),
+  });
+}
+
+export async function confermaMovimento(id: string): Promise<void> {
+  await esegui(supabase.from('soldi_movimenti').update({ stato: 'confermato' }).eq('id', id));
+}
+
+export type Ricorrenza = Riga<'soldi_ricorrenze'>;
+
+export function useRicorrenze() {
+  return useQuery({
+    queryKey: [...MODULO, 'ricorrenze'],
+    queryFn: () => leggi(supabase.from('soldi_ricorrenze').select('*').order('prossima_data')),
+  });
+}
+
+export async function salvaRicorrenza({
+  id,
+  dati,
+}: {
+  id?: string;
+  dati: NuovaRiga<'soldi_ricorrenze'>;
+}): Promise<void> {
+  if (id) await esegui(supabase.from('soldi_ricorrenze').update(dati).eq('id', id));
+  else await esegui(supabase.from('soldi_ricorrenze').insert(dati));
+  await generaRicorrenti();
+}
+
+/** I movimenti già creati restano: perdono solo il legame con la ricorrenza. */
+export async function eliminaRicorrenza(id: string): Promise<void> {
+  await esegui(supabase.from('soldi_ricorrenze').delete().eq('id', id));
+}
+
+/**
+ * Crea i movimenti "da confermare" delle ricorrenze scadute fino a oggi.
+ * Si può ripetere: il database ignora i doppioni (ricorrenza, data). Restituisce quanti ne ha creati.
+ */
+export async function generaRicorrenti(dataOggi = oggi()): Promise<number> {
+  const scadute = await leggi(
+    supabase.from('soldi_ricorrenze').select('*').eq('attiva', true).lte('prossima_data', dataOggi),
+  );
+  let creati = 0;
+  for (const r of scadute) {
+    const { date, prossima } = scadenze(r, dataOggi);
+    if (date.length > 0) {
+      const righe: NuovaRiga<'soldi_movimenti'>[] = date.map((data) => ({
+        tipo: r.tipo,
+        importo_cent: r.importo_cent,
+        data,
+        conto_id: r.conto_id,
+        conto_arrivo_id: r.conto_arrivo_id,
+        categoria_id: r.categoria_id,
+        descrizione: r.descrizione,
+        stato: 'da_confermare',
+        origine: 'ricorrente',
+        ricorrenza_id: r.id,
+        data_prevista: data,
+      }));
+      await esegui(
+        supabase
+          .from('soldi_movimenti')
+          .upsert(righe, { onConflict: 'ricorrenza_id,data_prevista', ignoreDuplicates: true }),
+      );
+      creati += righe.length;
+    }
+    if (prossima !== r.prossima_data)
+      await esegui(
+        supabase.from('soldi_ricorrenze').update({ prossima_data: prossima }).eq('id', r.id),
+      );
+  }
+  return creati;
+}
+
+let generazione: Promise<number> | null = null;
+
+/** All'apertura dell'app crea una volta i movimenti delle ricorrenze scadute. */
+export function useGeneraRicorrenti() {
+  const queryClient = useQueryClient();
+  useEffect(() => {
+    // Una sola volta per apertura; se fallisce (es. senza rete) si riprova alla prossima pagina.
+    generazione ??= generaRicorrenti().catch(() => {
+      generazione = null;
+      return 0;
+    });
+    void generazione.then((creati) => {
+      if (creati > 0) void queryClient.invalidateQueries({ queryKey: MODULO });
+    });
+  }, [queryClient]);
+}
+
+// ───────────── Fase 3: buste paga ─────────────
+
+export type BustaPaga = Riga<'soldi_buste_paga'>;
+export type Voce = { categoria_id: string; importo_cent: number; descrizione: string | null };
+
+export function useBustePaga() {
+  return useQuery({
+    queryKey: [...MODULO, 'buste'],
+    queryFn: () =>
+      leggi(
+        supabase
+          .from('soldi_buste_paga')
+          .select('*')
+          .order('mese_riferimento', { ascending: false }),
+      ),
+  });
+}
+
+/** Le voci (entrate) di una busta. */
+export function useVociBusta(id: string | null | undefined) {
+  return useQuery({
+    queryKey: [...MODULO, 'voci', id],
+    enabled: schemaId.safeParse(id).success,
+    queryFn: () =>
+      leggi(
+        supabase
+          .from('soldi_movimenti')
+          .select('*')
+          .eq('busta_paga_id', id as string)
+          .order('importo_cent', { ascending: false }),
+      ),
+  });
+}
+
+/** Busta e voci in un solo passo: il database controlla che le voci facciano il netto. */
+export async function salvaBustaPaga(b: {
+  id?: string;
+  meseRiferimento: string;
+  dataAccredito: string;
+  contoId: string;
+  nettoCent: number;
+  nota: string;
+  voci: Voce[];
+}): Promise<string> {
+  return leggi(
+    supabase.rpc('soldi_salva_busta_paga', {
+      p_id: b.id ?? crypto.randomUUID(),
+      p_mese_riferimento: b.meseRiferimento,
+      p_data_accredito: b.dataAccredito,
+      p_conto_id: b.contoId,
+      p_netto_cent: b.nettoCent,
+      p_nota: b.nota,
+      p_voci: b.voci,
+    }),
+  );
+}
+
+/** Le voci se ne vanno con la busta. */
+export async function eliminaBustaPaga(id: string): Promise<void> {
+  await esegui(supabase.from('soldi_buste_paga').delete().eq('id', id));
+}
+
+// ───────────── Fase 3: budget, obiettivi, quadrature ─────────────
+
+export function useBudget() {
+  return useQuery({
+    queryKey: [...MODULO, 'budget'],
+    queryFn: () => leggi(supabase.from('soldi_budget').select('*')),
+  });
+}
+
+/** Con `id` cambia il budget già fissato per quel mese; senza, ne aggiunge uno nuovo da `valido_dal`. */
+export async function salvaBudget({
+  id,
+  dati,
+}: {
+  id?: string;
+  dati: NuovaRiga<'soldi_budget'>;
+}): Promise<void> {
+  if (id)
+    await esegui(
+      supabase
+        .from('soldi_budget')
+        .update({ importo_mensile_cent: dati.importo_mensile_cent })
+        .eq('id', id),
+    );
+  else await esegui(supabase.from('soldi_budget').insert(dati));
+}
+
+export type Obiettivo = Riga<'soldi_obiettivi'>;
+
+export function useObiettivi() {
+  return useQuery({
+    queryKey: [...MODULO, 'obiettivi'],
+    queryFn: () => leggi(supabase.from('soldi_obiettivi').select('*').order('creato_il')),
+  });
+}
+
+export async function salvaObiettivo({
+  id,
+  dati,
+}: {
+  id?: string;
+  dati: NuovaRiga<'soldi_obiettivi'>;
+}): Promise<void> {
+  if (id) await esegui(supabase.from('soldi_obiettivi').update(dati).eq('id', id));
+  else await esegui(supabase.from('soldi_obiettivi').insert(dati));
+}
+
+export type Quadratura = Riga<'soldi_quadrature'>;
+
+export function useQuadrature() {
+  return useQuery({
+    queryKey: [...MODULO, 'quadrature'],
+    queryFn: () =>
+      leggi(supabase.from('soldi_quadrature').select('*').order('momento', { ascending: false })),
+  });
+}
+
+/**
+ * Registra una quadratura. Con `correzione`, prima crea il movimento che porta il saldo
+ * dell'app a quello vero (categoria "Non registrato" di uscita o di entrata).
+ */
+export async function salvaQuadratura(q: {
+  contoId: string;
+  previstoCent: number;
+  realeCent: number;
+  correzione?: { categoriaId: string; data: string };
+}): Promise<void> {
+  const differenza = q.realeCent - q.previstoCent;
+  let idCorrezione: string | null = null;
+  if (q.correzione && differenza !== 0) {
+    idCorrezione = crypto.randomUUID();
+    await esegui(
+      supabase.from('soldi_movimenti').insert({
+        id: idCorrezione,
+        tipo: differenza > 0 ? 'entrata' : 'uscita',
+        importo_cent: Math.abs(differenza),
+        data: q.correzione.data,
+        conto_id: q.contoId,
+        categoria_id: q.correzione.categoriaId,
+        descrizione: 'Correzione dopo la quadratura',
+        origine: 'quadratura',
+      }),
+    );
+  }
+  // shortcut: due inserimenti non atomici; se il secondo fallisce il saldo è giusto ma manca la riga nello storico.
+  await esegui(
+    supabase.from('soldi_quadrature').insert({
+      conto_id: q.contoId,
+      saldo_previsto_cent: q.previstoCent,
+      saldo_reale_cent: q.realeCent,
+      movimento_correzione_id: idCorrezione,
+    }),
+  );
 }

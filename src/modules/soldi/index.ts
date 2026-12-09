@@ -35,6 +35,37 @@ export const soldi: ManifestoModulo = {
       titolo: 'Preferiti',
       componente: lazy(() => import('./pages/PaginaPreferiti')),
     },
+    {
+      percorso: '/soldi/quadratura',
+      titolo: 'Quadratura',
+      componente: lazy(() => import('./pages/PaginaQuadratura')),
+    },
+    {
+      percorso: '/soldi/ricorrenti',
+      titolo: 'Ricorrenti',
+      componente: lazy(() => import('./pages/PaginaRicorrenti')),
+    },
+    {
+      percorso: '/soldi/budget',
+      titolo: 'Budget',
+      componente: lazy(() => import('./pages/PaginaBudget')),
+    },
+    {
+      percorso: '/soldi/obiettivi',
+      titolo: 'Obiettivi',
+      componente: lazy(() => import('./pages/PaginaObiettivi')),
+    },
+    {
+      percorso: '/soldi/buste',
+      titolo: 'Buste paga',
+      componente: lazy(() => import('./pages/PaginaBuste')),
+    },
+    {
+      percorso: '/soldi/busta',
+      titolo: 'Busta paga',
+      componente: lazy(() => import('./pages/PaginaBusta')),
+      nascosta: true,
+    },
   ],
   riquadri: [{ id: 'soldi-saldi', componente: lazy(() => import('./riquadri/RiquadroSoldi')) }],
 };

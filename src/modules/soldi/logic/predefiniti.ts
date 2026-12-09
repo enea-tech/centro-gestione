@@ -41,6 +41,13 @@ const ENTRATE: Modello[] = [
   { nome: 'Lavoretti extra', icona: 'hammer', colore: 'yellow' },
   { nome: 'Regali ricevuti', icona: 'gift', colore: 'fuchsia' },
   { nome: 'Altro', icona: 'ellipsis', colore: 'slate' },
+  // Quadrature con più soldi del previsto (decisione di Enea, 9 dic 2026)
+  {
+    nome: 'Non registrato',
+    icona: 'circle-help',
+    colore: 'stone',
+    chiave: 'non_registrato_entrata',
+  },
 ];
 
 /**
@@ -83,6 +90,7 @@ export function categoriePredefinite(nuovoId: () => string): NuovaRiga<'soldi_ca
 /** Chiavi delle categorie di sistema: il codice le cerca per chiave, non per nome. */
 export const CHIAVI_SISTEMA = [
   'non_registrato',
+  'non_registrato_entrata',
   'commissioni',
   'trasporti',
   'stipendio',

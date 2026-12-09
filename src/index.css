@@ -12,6 +12,7 @@
   --accento: #0f766e;
   --entrata: #15803d;
   --uscita: #b91c1c;
+  --attenzione: #b45309;
   color-scheme: light;
 }
 
@@ -24,6 +25,7 @@
   --accento: #2dd4bf;
   --entrata: #4ade80;
   --uscita: #f87171;
+  --attenzione: #fbbf24;
   color-scheme: dark;
 }
 
@@ -36,6 +38,7 @@
   --color-accento: var(--accento);
   --color-entrata: var(--entrata);
   --color-uscita: var(--uscita);
+  --color-attenzione: var(--attenzione);
   --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
 }
 

@@ -26,12 +26,16 @@ export function saldiPerConto(saldi: Saldo[]): Map<string, { attuale: number; pr
   );
 }
 
-/** Totale dei conti attivi e "inclusi nel totale". */
-export function saldoTotale(conti: Conto[], saldi: Saldo[]): number {
+/** Totale dei conti attivi e "inclusi nel totale" (previsto = contando anche i movimenti da confermare). */
+export function saldoTotale(
+  conti: Conto[],
+  saldi: Saldo[],
+  quale: 'attuale' | 'previsto' = 'attuale',
+): number {
   const perConto = saldiPerConto(saldi);
   return conti
     .filter((c) => c.incluso_nel_totale && !c.archiviato)
-    .reduce((somma, c) => somma + (perConto.get(c.id)?.attuale ?? 0), 0);
+    .reduce((somma, c) => somma + (perConto.get(c.id)?.[quale] ?? 0), 0);
 }
 
 /** Conti attivi nell'ordine scelto da Enea. */

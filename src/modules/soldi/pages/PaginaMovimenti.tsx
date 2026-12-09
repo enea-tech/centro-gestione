@@ -28,6 +28,7 @@ import {
 import { Avviso } from '../ui/Avviso';
 import { Bollino } from '../ui/Bollino';
 import { useInEliminazione } from '../ui/eliminazioni';
+import { DaFare } from './DaFare';
 import { ConSoldiPronto, Errore } from './PrimoAvvio';
 
 export default function PaginaMovimenti() {
@@ -56,7 +57,11 @@ function Movimenti() {
   const filtrati = pronti
     ? filtraMovimenti(
         movimenti.data.filter(
-          (m) => !nascosti.has(m.id) && !nascosti.has(m.movimento_padre_id ?? ''),
+          (m) =>
+            // I da confermare stanno a parte, in cima (DaFare)
+            m.stato === 'confermato' &&
+            !nascosti.has(m.id) &&
+            !nascosti.has(m.movimento_padre_id ?? ''),
         ),
         filtri,
         categorie.data,
@@ -78,6 +83,9 @@ function Movimenti() {
             {formattaEuro(saldoTotale(conti.data, saldi.data))}
           </span>
         </Link>
+      )}
+      {conti.data && saldi.data && categorie.data && (
+        <DaFare conti={conti.data} saldi={saldi.data} categorie={categorie.data} />
       )}
 
       <div className="mb-3 flex items-center justify-between">
@@ -209,7 +217,10 @@ function RigaMovimento({
   return (
     <li>
       <Link
-        to={`/soldi/nuovo?modifica=${m.id}`}
+        // Le voci della busta paga si cambiano solo dalla busta: la somma deve fare il netto.
+        to={
+          m.busta_paga_id ? `/soldi/busta?id=${m.busta_paga_id}` : `/soldi/nuovo?modifica=${m.id}`
+        }
         className="flex min-h-14 items-center gap-3 px-3 py-2"
       >
         {categoria ? (
@@ -224,10 +235,7 @@ function RigaMovimento({
         )}
         <span className="min-w-0 flex-1">
           <span className="block truncate">{titolo}</span>
-          <span className="block truncate text-sm text-tenue">
-            {dettaglio}
-            {m.stato === 'da_confermare' && ' · da confermare'}
-          </span>
+          <span className="block truncate text-sm text-tenue">{dettaglio}</span>
         </span>
         <span
           className={`font-semibold tabular-nums ${importo > 0 ? 'text-entrata' : importo < 0 ? 'text-uscita' : ''}`}

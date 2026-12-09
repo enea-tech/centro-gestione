@@ -3,7 +3,7 @@ import { messaggioErrore } from '@/core/errori/messaggi';
 import { Campo } from '@/ui/Campo';
 import { Pagina } from '@/ui/Pagina';
 import { Pulsante } from '@/ui/Pulsante';
-import { preparaSoldi, useScrittura } from '../dati';
+import { preparaSoldi, useGeneraRicorrenti, useScrittura } from '../dati';
 import { useImpostazioniSoldi } from '../impostazioni';
 import { leggiSaldo, oggi } from '../logic/formati';
 import { categoriePredefinite } from '../logic/predefiniti';
@@ -11,6 +11,7 @@ import { categoriePredefinite } from '../logic/predefiniti';
 /** Mostra le pagine Soldi solo dopo il primo avvio guidato. */
 export function ConSoldiPronto({ children }: { children: ReactNode }) {
   const { lettura } = useImpostazioniSoldi();
+  useGeneraRicorrenti();
   if (lettura.isPending) return <p className="p-6 text-tenue">Caricamento…</p>;
   if (lettura.isError)
     return (
