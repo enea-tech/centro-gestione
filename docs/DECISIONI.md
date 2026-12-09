@@ -39,3 +39,13 @@ Una riga per scelta: cosa e perché. Le più recenti in fondo.
 | 2026-12-08 | Commissione inserita insieme al trasferimento (stesso comando, id creati nel telefono) | O entrano tutte e due o nessuna |
 | 2026-12-08 | Bozza del modulo salvata nel telefono (localStorage) | Senza rete il modulo resta compilato |
 | 2026-12-08 | Test dei database falliti mostrati come annotazioni nella CI | Si leggono senza login a GitHub |
+| 2026-12-09 | Quadratura con più soldi del previsto: categoria di sistema "Non registrato" anche tra le entrate (`non_registrato_entrata`) | Statistiche pulite: si sa che era un errore di conteggio. Scelta di Enea |
+| 2026-12-09 | Obiettivi: messo da parte = saldo del conto collegato; un conto per un solo obiettivo attivo | Semplice e sempre giusto. Scelta di Enea |
+| 2026-12-09 | Giorno di paga di sabato o domenica: il mese di budget parte dal venerdì prima | È il giorno in cui lo stipendio arriva davvero. Scelta di Enea |
+| 2026-12-09 | Busta paga: il mese proposto è quello prima dell'accredito (modificabile) | A gennaio arriva lo stipendio di dicembre. Scelta di Enea |
+| 2026-12-09 | Busta e voci salvate da una funzione SQL in un solo passo, che controlla somma = netto | O tutto o niente: mai una busta senza voci |
+| 2026-12-09 | Ricorrenze: frequenza = intervallo + unità; il giorno viene dalla prima data; le date si contano sempre dalla prima | Il 31 resta 31 nei mesi che ce l'hanno, il 29 febbraio torna negli anni bisestili; meno colonne |
+| 2026-12-09 | Movimenti delle ricorrenze creati all'apertura dell'app, "da confermare", con vincolo unico (ricorrenza, data) | Niente doppioni anche se l'app si apre su due dispositivi; niente conferme automatiche |
+| 2026-12-09 | La busta paga si propone solo per gli stipendi arrivati dopo l'inizio dei conti nell'app | Altrimenti chiederebbe buste già comprese nel saldo iniziale |
+| 2026-12-09 | Budget: una riga per ogni cambio ("valido dal"); 0 = nessun budget | Lo storico dei mesi passati resta corretto |
+| 2026-12-09 | Recharts solo nella pagina Buste paga (caricata a richiesta) | Il resto dell'app resta leggero |

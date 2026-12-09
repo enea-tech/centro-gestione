@@ -46,7 +46,7 @@ Cosa fa l'app, modello dei dati e schermate. Le regole di lavoro sono in `CLAUDE
   - La commissione (es. 2 € di prelievo) è un'uscita collegata al trasferimento, con categoria di sistema **Commissioni**.
 - **Categorie**
   - Due livelli, con icona e colore. Si possono ordinare e archiviare; quelle già usate non si cancellano mai.
-  - Categorie di sistema (il codice le trova tramite `chiave_sistema`): `non_registrato`, `commissioni`, `trasporti`, `stipendio`, `straordinari`, `rimborsi`.
+  - Categorie di sistema (il codice le trova tramite `chiave_sistema`): `non_registrato` (uscita), `non_registrato_entrata`, `commissioni`, `trasporti`, `stipendio`, `straordinari`, `rimborsi`.
 - **Busta paga**
   - Si registra un'unica busta con netto totale, mese di riferimento e data di accredito.
   - Il netto è diviso in voci (base, straordinari, rimborsi, tredicesima…). Ogni voce è un'entrata con la sua categoria, e **la somma delle voci deve fare il netto**.
@@ -189,10 +189,8 @@ Cosa fa l'app, modello dei dati e schermate. Le regole di lavoro sono in `CLAUDE
 | importo_cent | bigint | |
 | conto_id, conto_arrivo_id?, categoria_id? | uuid | |
 | descrizione | text | |
-| frequenza | text | settimanale, mensile, annuale, personalizzata |
-| intervallo | int | Es. ogni 2 settimane |
-| unita | text? | giorni / settimane / mesi (solo personalizzata) |
-| giorno | int? | Giorno del mese o della settimana |
+| intervallo | int | Ogni quanti: 1 = settimanale/mensile/annuale, N = personalizzata |
+| unita | text | giorni, settimane, mesi, anni |
 | data_inizio, data_fine? | date | |
 | prossima_data | date | |
 | attiva | bool | |
@@ -246,7 +244,6 @@ Cosa fa l'app, modello dei dati e schermate. Le regole di lavoro sono in `CLAUDE
 | scadenza | date? | |
 | conto_id | uuid | |
 | archiviato | bool | |
-| raggiunto_il | date? | |
 
 **`soldi_quadrature`**
 

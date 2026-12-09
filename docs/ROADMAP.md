@@ -32,16 +32,17 @@ Legenda: [x] fatto · [ ] da fare. Alla fine di ogni fase ci si ferma e si aspet
 - [x] Lista movimenti per giorno, filtri, ricerca, modifica/duplica/elimina con "Annulla"
 - [x] Gestione di conti, categorie e preferiti; riquadro Soldi nella Home
 - [x] Test e2e su iPhone (WebKit) dei percorsi principali, con Supabase finto
-- [ ] **Una settimana di uso vero da parte di Enea**
+- [x] OK di Enea per passare alla Fase 3 (9 dic 2026); la prova con le spese vere continua
 - **Traguardo:** uso l'app per una settimana con le mie spese vere senza intoppi.
 
 ## Fase 3 – Soldi: controllo
-- [ ] Busta paga a voci, proposta nel giorno di paga, grafico e medie 6/12 mesi
-- [ ] Ricorrenti (fine mese, anni bisestili, ora legale) e lista "Da confermare"
-- [ ] Budget totale e per categoria, mese che parte dal giorno di paga
-- [ ] Obiettivi di risparmio
-- [ ] Quadratura di contanti e carta, storico, promemoria
+- [x] Busta paga a voci, proposta nel giorno di paga, grafico e medie 6/12 mesi
+- [x] Ricorrenti (fine mese, anni bisestili, ora legale) e lista "Da confermare"
+- [x] Budget totale e per categoria, mese che parte dal giorno di paga
+- [x] Obiettivi di risparmio
+- [x] Quadratura di contanti e carta, storico, promemoria
 - **Traguardo:** il saldo dell'app coincide con i soldi veri dopo una quadratura.
+- [ ] **Prova di Enea sull'iPhone** (una quadratura vera di contanti e carta)
 
 ## Fase 4 – Spostamenti
 - [ ] Viaggi, andata e ritorno collegati, spesa collegata in Soldi
@@ -80,6 +81,8 @@ Legenda: [x] fatto · [ ] da fare. Alla fine di ogni fase ci si ferma e si aspet
 ## Idee (emerse durante il lavoro)
 - Festivi nazionali nel calcolo del giorno di paga (oggi si considerano solo sabato e domenica)
 - Server email gratuito (es. Brevo) collegato a Supabase: recupero password con codice dall'iPhone. Utile insieme alle notifiche
-- Quadratura (Fase 3): se i soldi veri sono **più** di quelli previsti, serve una categoria di sistema "Non registrato" anche tra le entrate (oggi c'è solo tra le uscite)
 - Modifica di un trasferimento con commissione in un solo passo (funzione SQL), oggi sono due chiamate
 - Nomi italiani anche per le icone lette da VoiceOver (oggi i colori sì, le icone hanno il nome inglese)
+- Riattivare una ricorrenza in pausa crea anche i movimenti del periodo di pausa (da confermare: si possono eliminare). Si potrebbe chiedere se saltarli
+- Quadratura: movimento di correzione e riga dello storico in due passi; se il secondo fallisce il saldo è giusto ma manca la riga (rarissimo)
+- Promemoria vero sul telefono (notifica) per busta paga, ricorrenti e quadratura: vedi "Futuro" punto 3

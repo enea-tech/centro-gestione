@@ -5,7 +5,7 @@ Il prompt originale completo è in `Prompt.md`.
 
 ## Stato attuale
 
-- **Fase corrente:** 2 – Soldi base: sviluppo finito l'8 dic 2026, in attesa della settimana di prova e dell'OK di Enea. Fase 1 chiusa l'8 dic 2026.
+- **Fase corrente:** 3 – Soldi controllo: sviluppo finito il 9 dic 2026, in attesa della prova sull'iPhone e dell'OK di Enea. Fase 2 chiusa il 9 dic 2026, Fase 1 l'8 dic 2026.
 - Dettaglio di cosa è fatto e cosa manca: `docs/ROADMAP.md`.
 
 ## Chi è l'utente
@@ -74,7 +74,8 @@ npm run lint       # ESLint (con confini tra moduli) + tsc
 npm run icone      # rigenera le icone PWA da public/logo.svg
 ```
 
-- `e2e/soldi.spec.ts` simula sessione e database in memoria (`preparaSupabase`): per un nuovo percorso si aggiungono lì le tabelle finte.
+- `e2e/soldi.spec.ts` simula sessione e database in memoria (`preparaSupabase`, con `extra` per altre tabelle; gestisce anche PATCH e la funzione `soldi_salva_busta_paga`). I test della Fase 3 fissano l'orologio con `page.clock.setFixedTime`.
+- Le ricorrenze creano i movimenti "da confermare" all'apertura (`useGeneraRicorrenti` in `ConSoldiPronto` e nel riquadro Home). `/soldi/nuovo?a=<conto>` apre un trasferimento verso quel conto.
 - Le pagine di un modulo con `nascosta: true` nel registro non compaiono in Altro; `aggiuntaRapida` dice dove porta il "+".
 - I test RLS (pgTAP, `supabase/tests/database/`) richiedono Docker: girano solo in GitHub Actions (`supabase db start && supabase test db`). Sul PC di Enea Docker non c'è.
 - TypeScript resta su 6.0.x finché `typescript-eslint` non supporta la 7.
